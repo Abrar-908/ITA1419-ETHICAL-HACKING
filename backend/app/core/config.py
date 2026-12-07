@@ -7,6 +7,7 @@ ROOT_DIR = BASE_DIR.parent
 
 
 def _normalize_database_url(url: str) -> str:
+    url = url.strip().strip("'\"")
     # Render and Heroku sometimes provide postgres:// which SQLAlchemy 2.0 requires as postgresql://
     if url.startswith("postgres://"):
         return url.replace("postgres://", "postgresql://", 1)
