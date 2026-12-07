@@ -123,7 +123,8 @@ def get_my_simulation_inbox(
     return inbox
 
 
-@router.get("/", response_model=List[CampaignOut], summary="List Phishing Simulation Campaigns")
+@router.get("", response_model=List[CampaignOut], summary="List Phishing Simulation Campaigns")
+@router.get("/", response_model=List[CampaignOut], include_in_schema=False)
 def list_campaigns(
     status_filter: Optional[str] = None,
     department_id: Optional[int] = None,
@@ -163,7 +164,8 @@ def list_campaigns(
     return results
 
 
-@router.post("/", response_model=CampaignOut, status_code=status.HTTP_201_CREATED, summary="Create Phishing Campaign")
+@router.post("", response_model=CampaignOut, status_code=status.HTTP_201_CREATED, summary="Create Phishing Campaign")
+@router.post("/", response_model=CampaignOut, status_code=status.HTTP_201_CREATED, include_in_schema=False)
 def create_campaign(
     campaign_in: CampaignCreate,
     db: Session = Depends(get_db),

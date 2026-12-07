@@ -19,7 +19,8 @@ def list_public_departments(db: Session = Depends(get_db)):
     return [{"id": d.id, "name": d.name, "code": d.code} for d in departments]
 
 
-@router.get("/", response_model=List[DepartmentOut], summary="List All Departments")
+@router.get("", response_model=List[DepartmentOut], summary="List All Departments")
+@router.get("/", response_model=List[DepartmentOut], include_in_schema=False)
 def list_departments(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user)
@@ -45,7 +46,8 @@ def list_departments(
     return results
 
 
-@router.post("/", response_model=DepartmentOut, status_code=status.HTTP_201_CREATED, summary="Create Department")
+@router.post("", response_model=DepartmentOut, status_code=status.HTTP_201_CREATED, summary="Create Department")
+@router.post("/", response_model=DepartmentOut, status_code=status.HTTP_201_CREATED, include_in_schema=False)
 def create_department(
     dept_in: DepartmentCreate,
     db: Session = Depends(get_db),

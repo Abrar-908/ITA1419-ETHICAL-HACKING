@@ -10,7 +10,8 @@ from app.api.deps import require_admin, get_current_active_user, log_audit
 
 router = APIRouter()
 
-@router.get("/", response_model=List[UserOut], summary="List Users & Test Employees")
+@router.get("", response_model=List[UserOut], summary="List Users & Test Employees")
+@router.get("/", response_model=List[UserOut], include_in_schema=False)
 def list_users(
     search: Optional[str] = None,
     department_id: Optional[int] = None,
@@ -43,7 +44,8 @@ def list_users(
     return query.offset(skip).limit(limit).all()
 
 
-@router.post("/", response_model=UserOut, status_code=status.HTTP_201_CREATED, summary="Create User / Test Subject")
+@router.post("", response_model=UserOut, status_code=status.HTTP_201_CREATED, summary="Create User / Test Subject")
+@router.post("/", response_model=UserOut, status_code=status.HTTP_201_CREATED, include_in_schema=False)
 def create_user(
     user_in: UserCreate,
     db: Session = Depends(get_db),

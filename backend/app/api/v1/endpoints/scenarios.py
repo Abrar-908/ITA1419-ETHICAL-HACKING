@@ -17,7 +17,8 @@ from app.api.deps import require_admin, get_current_active_user, log_audit
 router = APIRouter()
 
 
-@router.get("/", response_model=List[VishingScenarioOut], summary="List Vishing & Pretexting Scenarios")
+@router.get("", response_model=List[VishingScenarioOut], summary="List Vishing & Pretexting Scenarios")
+@router.get("/", response_model=List[VishingScenarioOut], include_in_schema=False)
 def list_scenarios(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user)
@@ -184,7 +185,8 @@ def list_scenario_history(
     return result
 
 
-@router.post("/", response_model=VishingScenarioOut, status_code=status.HTTP_201_CREATED, summary="Create Vishing Scenario")
+@router.post("", response_model=VishingScenarioOut, status_code=status.HTTP_201_CREATED, summary="Create Vishing Scenario")
+@router.post("/", response_model=VishingScenarioOut, status_code=status.HTTP_201_CREATED, include_in_schema=False)
 def create_scenario(
     scenario_in: VishingScenarioCreate,
     db: Session = Depends(get_db),
